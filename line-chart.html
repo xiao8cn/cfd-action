@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>折线图</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <style>
+    body { margin: 0; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f5f5f5; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    h2 { margin: 0 0 20px 0; color: #333; font-size: 18px; }
+    #chart { width: 100%; height: 400px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>月度销售额趋势</h2>
+    <div id="chart"></div>
+  </div>
+  <script>
+    const chart = echarts.init(document.getElementById('chart'));
+    const option = {
+      tooltip: { trigger: 'axis' },
+      grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+      xAxis: {
+        type: 'category',
+        boundaryGap: false,
+        data: ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
+        axisLine: { lineStyle: { color: '#999' } }
+      },
+      yAxis: {
+        type: 'value',
+        name: '销售额（万元）',
+        axisLine: { show: false },
+        splitLine: { lineStyle: { color: '#eee' } }
+      },
+      series: [{
+        name: '销售额',
+        type: 'line',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 8,
+        lineStyle: { width: 3, color: '#5470c6' },
+        itemStyle: { color: '#5470c6', borderWidth: 2, borderColor: '#fff' },
+        areaStyle: {
+          color: {
+            type: 'linear',
+            x: 0, y: 0, x2: 0, y2: 1,
+            colorStops: [
+              { offset: 0, color: 'rgba(84, 112, 198, 0.3)' },
+              { offset: 1, color: 'rgba(84, 112, 198, 0.05)' }
+            ]
+          }
+        },
+        data: [120, 132, 101, 134, 90, 230, 210, 180, 200, 250, 280, 320]
+      }]
+    };
+    chart.setOption(option);
+    window.addEventListener('resize', () => chart.resize());
+  </script>
+</body>
+</html>
